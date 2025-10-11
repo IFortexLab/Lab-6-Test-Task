@@ -41,6 +41,17 @@ public async Task<Warehouse> GetWarehouseAsync()
 
     public async Task<IEnumerable<Warehouse>> GetWarehousesAsync()
     {
-       throw new NotImplementedException();
+        var q2Start = new DateTime(2025, 4, 1);
+        var q2End = new DateTime(2025, 7, 1);
+
+        var warehouses = await _dbContext.Warehouses
+            .AsNoTracking() 
+            .Where(w => w.Products.Any(p =>
+                p.ReceivedDate >= q2Start &&
+                p.ReceivedDate < q2End))
+            .ToListAsync();
+
+        return warehouses;
     }
+
 }
