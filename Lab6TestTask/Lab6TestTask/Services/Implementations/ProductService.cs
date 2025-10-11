@@ -36,6 +36,16 @@ public class ProductService : IProductService
 
     public async Task<IEnumerable<Product>> GetProductsAsync()
     {
-        throw new NotImplementedException();
+        var start = new DateTime(2025, 1, 1);
+        var end = new DateTime(2026, 1, 1); 
+
+        var products = await _dbContext.Products
+            .AsNoTracking()                                       
+            .Where(p => p.ReceivedDate >= start && p.ReceivedDate < end)
+            .Where(p => p.Quantity > 1000)
+            .ToListAsync();                                      
+
+        return products;
     }
+
 }
