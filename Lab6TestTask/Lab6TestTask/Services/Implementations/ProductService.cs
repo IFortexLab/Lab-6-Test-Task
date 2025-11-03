@@ -1,6 +1,8 @@
 ﻿using Lab6TestTask.Data;
 using Lab6TestTask.Models;
+using Lab6TestTask.Enums;
 using Lab6TestTask.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Lab6TestTask.Services.Implementations;
 
@@ -19,11 +21,26 @@ public class ProductService : IProductService
 
     public async Task<Product> GetProductAsync()
     {
-        throw new NotImplementedException();
+        var product = await _dbContext.Products
+            .Where(p => p.Status == ProductStatus.Reserved)
+            .OrderByDescending(p => p.Price)
+            .FirstOrDefaultAsync();
+        if (product == null)
+        {
+            throw new NotImplementedException();
+        }
+        else { return product; }
     }
 
     public async Task<IEnumerable<Product>> GetProductsAsync()
     {
-        throw new NotImplementedException();
+        var products = await _dbContext.Products
+            .Where(p => p.Quantity > 1000 && p.ReceivedDate.Year == 2025)
+            .ToListAsync();
+        if (products == null)
+        {
+            throw new NotImplementedException();
+        }
+        else { return products; }
     }
 }

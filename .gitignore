@@ -366,3 +366,5 @@ FodyWeavers.xsd
 
 #Env config overrides
 *development.json
+/Lab6TestTask/Lab6TestTask/Properties/serviceDependencies.json
+/Lab6TestTask/Lab6TestTask/Properties/serviceDependencies.local.json
